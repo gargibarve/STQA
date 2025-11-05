@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Men's Cotton Shirt",
+    "price": 999,
+    "category": "Fashion",
+    "availability": "In Stock",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"
+  },
+  {
+    "id": 2,
+    "name": "Leather Jacket",
+    "price": 3499,
+    "category": "Fashion",
+    "availability": "Limited Stock",
+    "image": "https://images.unsplash.com/photo-1528701800489-20beab25b116?w=400"
+  },
+  {
+    "id": 3,
+    "name": "Wireless Headphones",
+    "price": 2299,
+    "category": "Electronics",
+    "availability": "In Stock",
+    "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400"
+  },
+  {
+    "id": 4,
+    "name": "Smart Watch",
+    "price": 1799,
+    "category": "Electronics",
+    "availability": "In Stock",
+    "image": "https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?w=400"
+  },
+  {
+    "id": 5,
+    "name": "Women's Handbag",
+    "price": 1899,
+    "category": "Accessories",
+    "availability": "Out of Stock",
+    "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400"
+  },
+  {
+    "id": 6,
+    "name": "Sunglasses",
+    "price": 899,
+    "category": "Accessories",
+    "availability": "In Stock",
+    "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400"
+  },
+  {
+    "id": 7,
+    "name": "Bluetooth Speaker",
+    "price": 1599,
+    "category": "Electronics",
+    "availability": "In Stock",
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"
+  },
+  {
+    "id": 8,
+    "name": "Sports Shoes",
+    "price": 2499,
+    "category": "Footwear",
+    "availability": "In Stock",
+    "image": "https://images.unsplash.com/photo-1528701800489-20beab25b116?w=400"
+  }
+]

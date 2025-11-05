@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | ShopEase</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .product-card h3 {
+      margin-top: 10px;
+      color: #333;
+    }
+    .product-card p {
+      color: #666;
+      margin: 5px 0;
+    }
+    .price {
+      font-weight: bold;
+      color: #007bff;
+    }
+    .availability {
+      color: green;
+      font-size: 0.9rem;
+    }
+    .out {
+      color: red;
+    }
+    .add-btn {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .add-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ShopEase</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2 style="text-align:center; margin-top:20px;">Our Products</h2>
+    <div class="product-grid" id="productContainer"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 ShopEase | Designed for Software Testing & QA Demonstration</p>
+  </footer>
+
+  <script>
+    async function loadProducts() {
+      try {
+        const response = await fetch("http://localhost:5000/api/products");
+        const products = await response.json();
+
+        const container = document.getElementById("productContainer");
+        container.innerHTML = "";
+
+        products.forEach(prod => {
+          const div = document.createElement("div");
+          div.className = "product-card";
+          div.innerHTML = `
+            <img src="${prod.image}" alt="${prod.name}">
+            <h3>${prod.name}</h3>
+            <p class="price">₹${prod.price}</p>
+            <p class="availability ${prod.availability === 'Out of Stock' ? 'out' : ''}">
+              ${prod.availability}
+            </p>
+            <button class="add-btn" ${prod.availability === 'Out of Stock' ? 'disabled' : ''}>
+              Add to Cart
+            </button>
+          `;
+          container.appendChild(div);
+        });
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
